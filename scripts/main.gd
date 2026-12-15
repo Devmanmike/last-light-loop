@@ -1348,10 +1348,12 @@ func _nuke_process(rd: float) -> void:
     fx_stem.position = World.SILO + Vector3(0, (4.0 + 50.0 * k) / 2.0, 0)
     fx_ring.scale = Vector3(1, 0.02, 1) * (1.0 + 320.0 * minf(t / 2.6, 1.0))
     var fa := 0.0
-    if t < 0.1:
-        fa = t / 0.1
-    elif t < 0.8:
-        fa = lerpf(1.0, 0.12, (t - 0.1) / 0.7)
+    if t < 0.06:
+        fa = t / 0.06
+    elif t < 0.35:
+        fa = 1.0
+    elif t < 1.1:
+        fa = lerpf(1.0, 0.12, (t - 0.35) / 0.75)
     elif t < 2.4:
         fa = 0.12
     else:
